@@ -1,24 +1,27 @@
 import { useState } from "react";
 
 function SearchBar({ onSearch }) {
-  const [text, setText] = useState("");
+  const [value, setValue] = useState("");
 
   const handleChange = (e) => {
-    setText(e.target.value);
-    onSearch(e.target.value);
+    const val = e.target.value;
+    setValue(val);
+
+    console.log("Typing:", val);
+
+    // ✅ SAFE CALL
+    if (onSearch) {
+      onSearch(val);
+    }
   };
 
   return (
     <input
       type="text"
       placeholder="Search users..."
-      value={text}
+      value={value}
       onChange={handleChange}
-      style={{
-        padding: "10px",
-        width: "250px",
-        marginBottom: "20px",
-      }}
+      className="search-bar"
     />
   );
 }

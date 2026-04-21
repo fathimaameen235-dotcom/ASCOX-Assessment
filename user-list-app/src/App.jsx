@@ -1,5 +1,5 @@
-import UserList from "./components/UserList";
-
+import UserList from "./UserList.jsx";
+import "./App.css";
 function App() {
   return <UserList />;
 }

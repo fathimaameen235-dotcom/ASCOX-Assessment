@@ -1,21 +1,25 @@
+import { FaUser, FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+
 function UserCard({ user }) {
+  if (!user) return null;
+
   return (
-    <div style={styles.card}>
-      <h3>{user.name}</h3>
-      <p>Email: {user.email}</p>
-      <p>City: {user.address.city}</p>
+    <div className="card">
+      <div className="card-content">
+        <div className="avatar">
+          <FaUser />
+        </div>
+
+        <div>
+          <h3>{user?.name}</h3>
+          <p><FaEnvelope /> {user?.email}</p>
+          <p><FaMapMarkerAlt /> {user?.address?.city || user?.city || "No City"}</p>
+        </div>
+      </div>
+
+      <p><FaPhone /> {user?.phone}</p>
     </div>
   );
 }
-
-const styles = {
-  card: {
-    padding: "15px",
-    borderRadius: "10px",
-    background: "#f4f4f4",
-    boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-    textAlign: "left",
-  },
-};
 
 export default UserCard;
